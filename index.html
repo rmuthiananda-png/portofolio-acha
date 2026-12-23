@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasya Muthiananda (Acha) — A Journey of Knowledge, Care & Impact</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        warmBg: '#FFFDFB',
+                        softCream: '#FFF9F0',
+                        pastelPink: {
+                            50: '#FFF5F7',
+                            100: '#FFE4EC',
+                            200: '#FFC8D8',
+                            300: '#FFA4BF',
+                            400: '#F87EA3',
+                            500: '#E85D88',
+                        },
+                        softYellow: {
+                            50: '#FFFDF2',
+                            100: '#FEF7D4',
+                            200: '#FDEFA8',
+                            300: '#FCE374',
+                            400: '#F5CE3E',
+                        },
+                        ink: '#2A2426',
+                        mutedInk: '#6B5E62',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(248, 126, 163, 0.14)',
+                        'card': '0 8px 24px -6px rgba(42, 36, 38, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDFB;
+            color: #2A2426;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(255, 253, 251, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .blob-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 9s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastelPink-200 selection:text-ink">
+
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-pastelPink-100/80 transition-all">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pastelPink-200 to-softYellow-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <span class="font-serif font-bold text-lg text-ink">RM</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-semibold text-base tracking-tight text-ink leading-none">Rasya Muthiananda (Acha)</span>
+                    <span class="text-[11px] text-mutedInk mt-1">Student Leader • Youth Ambassador • @29chaa__</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mutedInk">
+                <a href="#tentang" class="hover:text-pastelPink-500 transition-colors">Tentang Acha</a>
+                <a href="#galeri" class="hover:text-pastelPink-500 transition-colors">Galeri</a>
+                <a href="#pengalaman" class="hover:text-pastelPink-500 transition-colors">Jejak &amp; Prestasi</a>
+                <a href="#perjalanan" class="hover:text-pastelPink-500 transition-colors">Linimasa</a>
+                <a href="#kontak" class="px-5 py-2.5 rounded-full bg-pastelPink-100 text-ink hover:bg-pastelPink-200 transition-all font-semibold">
+                    Sapa Acha
+                </a>
+            </nav>
+
+            <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-pastelPink-50 text-ink hover:bg-pastelPink-100 transition-colors">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-warmBg border-b border-pastelPink-100 px-5 pt-2 pb-6 space-y-3 shadow-soft">
+            <a href="#tentang" class="block py-2.5 px-3 rounded-xl hover:bg-pastelPink-50 text-sm font-medium">Tentang Acha</a>
+            <a href="#galeri" class="block py-2.5 px-3 rounded-xl hover:bg-pastelPink-50 text-sm font-medium">Galeri</a>
+            <a href="#pengalaman" class="block py-2.5 px-3 rounded-xl hover:bg-pastelPink-50 text-sm font-medium">Jejak &amp; Prestasi</a>
+            <a href="#perjalanan" class="block py-2.5 px-3 rounded-xl hover:bg-pastelPink-50 text-sm font-medium">Linimasa</a>
+            <a href="#kontak" class="block py-3 px-4 rounded-2xl bg-gradient-to-r from-pastelPink-200 to-softYellow-200 text-center text-sm font-semibold text-ink">
+                Sapa Acha
+            </a>
+        </div>
+    </header>
+
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-80 h-80 bg-pastelPink-100/70 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -right-20 w-96 h-96 bg-softYellow-100/80 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-softYellow-100 border border-softYellow-200 text-ink text-xs sm:text-sm font-medium">
+                        <span class="w-2.5 h-2.5 rounded-full bg-pastelPink-400 animate-pulse"></span>
+                        <span>Student Leader • Youth Ambassador • Future Medical Student</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.15]">
+                        A journey of <br class="hidden sm:inline">
+                        <span class="relative inline-block">
+                            <span class="relative z-10 text-pastelPink-500">Knowledge</span>
+                            <span class="absolute bottom-1 left-0 w-full h-3 bg-softYellow-200/90 -z-0 rounded-full"></span>
+                        </span>,
+                        <span class="text-ink">Care</span> &amp;
+                        <span class="relative inline-block">
+                            <span class="relative z-10 text-ink">Impact</span>
+                            <span class="absolute bottom-1 left-0 w-full h-3 bg-pastelPink-200/80 -z-0 rounded-full"></span>
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-mutedInk leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Halo! Saya <strong class="font-semibold text-ink">Rasya Muthiananda</strong>, biasa dipanggil <strong class="font-semibold text-ink">Acha</strong> (<span class="text-pastelPink-500 font-medium">@29chaa__</span>). Pelajar yang bertumbuh melalui kepemimpinan OSIS, advokasi pemuda dan pariwisata, kompetisi sains (IPA), serta konten edukasi.
+                    </p>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#pengalaman" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-sm shadow-soft transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Lihat Jejak &amp; Prestasi</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#galeri" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-softYellow-100 hover:bg-softYellow-200 text-ink font-semibold text-sm border border-softYellow-200 transition-all flex items-center justify-center gap-2">
+                            <span>Galeri Dokumentasi</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-pastelPink-200 to-softYellow-200 blob-shape scale-105 opacity-70"></div>
+                        <div class="relative bg-white/95 backdrop-blur-sm border border-pastelPink-100 rounded-3xl p-6 sm:p-7 shadow-soft">
+                            <div class="aspect-[4/4] rounded-2xl overflow-hidden bg-gradient-to-br from-pastelPink-50 via-softCream to-softYellow-100 mb-5 flex flex-col items-center justify-center relative border border-pastelPink-100/60">
+                                <!-- Foto profil memakai file dokumentasi di folder assets/ dengan fallback otomatis -->
+                                <img src="assets/IMG_4616_edit_243604547346987.jpg" alt="Foto Profil Rasya Muthiananda (Acha)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
+                                <div class="hidden w-full h-full flex-col items-center justify-center">
+                                    <div class="w-28 h-28 rounded-full bg-gradient-to-br from-pastelPink-300 to-softYellow-300 p-1 shadow-md mb-3">
+                                        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                                            <span class="font-serif text-3xl font-bold text-pastelPink-500">ACHA</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="px-3.5 py-1 rounded-full bg-white/90 text-xs font-semibold text-ink shadow-sm border border-pastelPink-100 absolute bottom-3 left-3">
+                                    <i class="fa-brands fa-instagram text-pastelPink-500 mr-1"></i> @29chaa__
+                                </span>
+                                <div class="absolute top-3 left-3 px-3 py-1.5 rounded-2xl bg-white/90 shadow-sm border border-softYellow-200 text-[11px] font-semibold text-ink flex items-center gap-1.5">
+                                    <i class="fa-solid fa-award text-pastelPink-500"></i> Top 3 Akademik
+                                </div>
+                                <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-2xl bg-white/90 shadow-sm border border-pastelPink-100 text-[11px] font-semibold text-ink flex items-center gap-1.5">
+                                    <i class="fa-solid fa-heart text-softYellow-400"></i> Youth Leader
+                                </div>
+                            </div>
+    <!-- [SLOT FOTO 1] Semua foto dokumentasi yang kamu kirim sudah dipetakan ke folder assets/ -->
+    <section id="galeri" class="py-16 sm:py-20 bg-warmBg">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                <div class="space-y-2">
+                    <span class="px-3.5 py-1.5 rounded-full bg-softYellow-100 border border-softYellow-200 text-xs font-semibold text-ink uppercase tracking-wider">
+                        Arsip Dokumentasi
+                    </span>
+                    <h2 class="font-serif text-3xl font-bold text-ink">Sorotan Foto &amp; Sertifikat Acha</h2>
+                    <p class="text-sm text-mutedInk">Sudah dipetakan otomatis ke <code class="px-1.5 py-0.5 rounded bg-pastelPink-50 text-ink">assets/</code> sesuai nama file kirimanmu.</p>
+                </div>
+                <span class="text-xs font-medium text-mutedInk">25+ Dokumen Tercatat</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <div class="bg-white rounded-3xl p-4 border border-pastelPink-100 shadow-card space-y-3">
+                    <img src="assets/5767e345-8c2a-4471-a643-96118356ebda.jpg" onerror="this.src='https://placehold.co/600x400/FFE4EC/2A2426?text=LEARN+SDGs'" alt="LEARN SDGs Forum" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">LEARN SDGs Forum</p>
+                        <p class="text-xs text-mutedInk">Delegasi Internasional • 2026</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-softYellow-200 shadow-card space-y-3">
+                    <img src="assets/IMG_4616_edit_243604547346987.jpg" onerror="this.src='https://placehold.co/600x400/FEF7D4/2A2426?text=DPI+Batch+6'" alt="Duta Pesona Indonesia" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">Duta Pesona Indonesia</p>
+                        <p class="text-xs text-mutedInk">Batch 6 • Selempang &amp; Sertifikat</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-pastelPink-100 shadow-card space-y-3">
+                    <img src="assets/IMG_5042.HEIC.jpg" onerror="this.src='https://placehold.co/600x400/FFE4EC/2A2426?text=BA+MBO'" alt="BA Maju Bersama OSIS" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">BA Maju Bersama OSIS</p>
+                        <p class="text-xs text-mutedInk">MNC University • Batch 5</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-softYellow-200 shadow-card space-y-3">
+                    <img src="assets/IMG_7758.heic.jpg" onerror="this.src='https://placehold.co/600x400/FEF7D4/2A2426?text=OPSI+%26+Medali'" alt="Prestasi Olimpiade" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">OPSI / OSI &amp; KSR</p>
+                        <p class="text-xs text-mutedInk">Emas IPA, Perak &amp; Piala</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-pastelPink-100 shadow-card space-y-3">
+                    <img src="assets/4830CAA4-3B06-4674-8CB8-9D11F68521D0.jpg" onerror="this.src='https://placehold.co/600x400/FFE4EC/2A2426?text=Kunjungan+Resmi'" alt="Dokumentasi Lembaga" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">Forum Pelajar &amp; Lembaga</p>
+                        <p class="text-xs text-mutedInk">ID Card &amp; Kegiatan Resmi</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-softYellow-200 shadow-card space-y-3">
+                    <img src="assets/42fbcfec-daec-4659-b40d-af187200f00e.jpg" onerror="this.src='https://placehold.co/600x400/FEF7D4/2A2426?text=Stadion+MBO'" alt="Kegiatan Komunitas Stadion" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">Komunitas &amp; Acara Publik</p>
+                        <p class="text-xs text-mutedInk">Delegasi MBO di Stadion</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-pastelPink-100 shadow-card space-y-3">
+                    <img src="assets/Sertifikat Volunteer IYVA.jpg" onerror="this.src='https://placehold.co/600x400/FFE4EC/2A2426?text=IYVA+Volunteer'" alt="Sertifikat Volunteer IYVA" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">Relawan IYVA</p>
+                        <p class="text-xs text-mutedInk">Jakarta Berbakti • 2026</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-softYellow-200 shadow-card space-y-3">
+                    <img src="assets/zGZcg5XDTaBD3gCr5.jpg" onerror="this.src='https://placehold.co/600x400/FEF7D4/2A2426?text=KSR+Ruangguru'" alt="Kompetisi Sains Ruangguru" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">Kompetisi Sains Ruangguru</p>
+                        <p class="text-xs text-mutedInk">Bidang IPA • 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-16 sm:py-24 bg-softCream/70 border-y border-pastelPink-100/60">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="bg-white rounded-3xl p-7 sm:p-12 border border-pastelPink-100 shadow-card reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastelPink-100 text-pastelPink-500 text-xs font-semibold tracking-wide uppercase">
+                            Tentang Acha &amp; Prinsip Hidup
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-snug">
+                            "Positive Thinking is the Power" — Bertumbuh Lewat Rasa Ingin Tahu &amp; Keberanian.
+                        </h2>
+                        <p class="text-mutedInk leading-relaxed text-sm sm:text-base">
+                            Sejak di SMP Negeri 136 Jakarta hingga kini di <strong>SMAN 75 Jakarta</strong>, saya aktif memimpin OSIS, menjadi MC, mengikuti olimpiade IPA, belajar <em>coding</em>, serta mendirikan <strong>Youth Impact Movement</strong> dengan fokus masa depan di bidang <strong>IPA / Kedokteran</strong>.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                        <div class="p-5 rounded-3xl bg-pastelPink-50/90 border border-pastelPink-100 space-y-1">
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-pastelPink-500">Top 3</span>
+                            <p class="text-xs sm:text-sm font-medium text-ink">Peringkat Kelas</p>
+                        </div>
+                        <div class="p-5 rounded-3xl bg-softYellow-100/80 border border-softYellow-200 space-y-1">
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-ink">5+ Medali</span>
+                            <p class="text-xs sm:text-sm font-medium text-ink">&amp; 10+ Sertifikat</p>
+                        </div>
+                        <div class="p-5 rounded-3xl bg-softYellow-100/80 border border-softYellow-200 space-y-1">
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-ink">7+ Peran</span>
+                            <p class="text-xs sm:text-sm font-medium text-ink">Duta, BA &amp; Finalis</p>
+                        </div>
+                        <div class="p-5 rounded-3xl bg-pastelPink-50/90 border border-pastelPink-100 space-y-1">
+                            <span class="font-serif text-2xl sm:text-3xl font-bold text-pastelPink-500">UKBI 525</span>
+                            <p class="text-xs sm:text-sm font-medium text-ink">Predikat Madya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [SLOT FOTO 1] Ganti src di bawah ini dengan link/path foto dokumentasi aslimu -->
+    <section id="galeri" class="py-16 sm:py-20 bg-warmBg">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+                <div class="space-y-2">
+                    <span class="px-3.5 py-1.5 rounded-full bg-softYellow-100 border border-softYellow-200 text-xs font-semibold text-ink uppercase tracking-wider">
+                        Arsip Dokumentasi
+                    </span>
+                    <h2 class="font-serif text-3xl font-bold text-ink">Sorotan Foto &amp; Sertifikat Acha</h2>
+                    <p class="text-sm text-mutedInk">Ganti <code class="px-1.5 py-0.5 rounded bg-pastelPink-50 text-ink">src</code> pada kartu di bawah dengan foto aslimu.</p>
+                </div>
+                <span class="text-xs font-medium text-mutedInk">25+ Dokumen Tercatat</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <div class="bg-white rounded-3xl p-4 border border-pastelPink-100 shadow-card space-y-3">
+                    <img src="https://placehold.co/600x400/FFE4EC/2A2426?text=Ganti+Foto+SDGs" alt="LEARN SDGs Forum" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">LEARN SDGs Forum</p>
+                        <p class="text-xs text-mutedInk">Delegasi Internasional • 2026</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-softYellow-200 shadow-card space-y-3">
+                    <img src="https://placehold.co/600x400/FEF7D4/2A2426?text=Ganti+Foto+DPI" alt="Duta Pesona Indonesia" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">Duta Pesona Indonesia</p>
+                        <p class="text-xs text-mutedInk">Batch 6 • Explore Bromo</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-pastelPink-100 shadow-card space-y-3">
+                    <img src="https://placehold.co/600x400/FFE4EC/2A2426?text=Ganti+Foto+UKBI" alt="Sertifikat UKBI" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">UKBI Kemendikdasmen</p>
+                        <p class="text-xs text-mutedInk">Skor 525 • Madya</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 border border-softYellow-200 shadow-card space-y-3">
+                    <img src="https://placehold.co/600x400/FEF7D4/2A2426?text=Ganti+Foto+OPSI" alt="Prestasi Olimpiade" class="w-full h-40 object-cover rounded-2xl">
+                    <div>
+                        <p class="font-semibold text-sm text-ink">OPSI / OSI &amp; KSR</p>
+                        <p class="text-xs text-mutedInk">Emas IPA &amp; Perak</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pengalaman" class="py-16 sm:py-24 bg-pastelPink-50/50 border-y border-pastelPink-100/70">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div class="space-y-2.5 max-w-xl">
+                    <span class="px-3.5 py-1.5 rounded-full bg-white border border-pastelPink-200 text-xs font-semibold text-pastelPink-500 uppercase tracking-wider">
+                        Portofolio &amp; Jejak Langkah
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Pengalaman Organisasi, Duta &amp; Prestasi</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-ink text-white transition-all">Semua</button>
+                    <button data-filter="Duta &amp; Delegasi" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-mutedInk border border-pastelPink-100 transition-all">Duta &amp; Delegasi</button>
+                    <button data-filter="OSIS &amp; Komunitas" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-mutedInk border border-pastelPink-100 transition-all">OSIS &amp; Komunitas</button>
+                    <button data-filter="Akademik &amp; Kreatif" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-mutedInk border border-pastelPink-100 transition-all">Akademik &amp; Kreatif</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7" id="projects-grid">
+                <article data-category="Duta &amp; Delegasi" onclick="openProjectModal(0)" class="project-card cursor-pointer group bg-white rounded-3xl overflow-hidden border border-pastelPink-100 shadow-card hover:shadow-soft transition-all hover:-translate-y-1.5 p-6 space-y-3">
+                    <span class="px-3 py-1 rounded-full bg-pastelPink-50 text-[11px] font-semibold text-pastelPink-500">Duta &amp; Delegasi</span>
+                    <h3 class="font-serif text-xl font-bold text-ink group-hover:text-pastelPink-500">Duta Pesona Indonesia Batch 6</h3>
+                    <p class="text-xs sm:text-sm text-mutedInk">Promosi pariwisata, pembekalan DPR RI, dan delegasi Explore &amp; Learn Bromo.</p>
+                </article>
+                <article data-category="OSIS &amp; Komunitas" onclick="openProjectModal(1)" class="project-card cursor-pointer group bg-white rounded-3xl overflow-hidden border border-pastelPink-100 shadow-card hover:shadow-soft transition-all hover:-translate-y-1.5 p-6 space-y-3">
+                    <span class="px-3 py-1 rounded-full bg-softYellow-100 text-[11px] font-semibold text-ink">OSIS &amp; Komunitas</span>
+                    <h3 class="font-serif text-xl font-bold text-ink group-hover:text-pastelPink-500">OSIS, Youth Impact &amp; Relawan IYVA</h3>
+                    <p class="text-xs sm:text-sm text-mutedInk">Ketua OSIS SMP, Ketua Divisi SMAN 75, Founder Youth Impact Movement, dan FEXBI UI.</p>
+                </article>
+                <article data-category="Akademik &amp; Kreatif" onclick="openProjectModal(2)" class="project-card cursor-pointer group bg-white rounded-3xl overflow-hidden border border-pastelPink-100 shadow-card hover:shadow-soft transition-all hover:-translate-y-1.5 p-6 space-y-3">
+                    <span class="px-3 py-1 rounded-full bg-pastelPink-50 text-[11px] font-semibold text-pastelPink-500">Akademik &amp; Kreatif</span>
+                    <h3 class="font-serif text-xl font-bold text-ink group-hover:text-pastelPink-500">Olimpiade IPA, UKBI Madya &amp; MC</h3>
+                    <p class="text-xs sm:text-sm text-mutedInk">Top 3 kelas, 5+ medali, sertifikasi coding Algorithmics &amp; Bahasa Inggris EF.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="perjalanan" class="py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-6 reveal">
+            <h2 class="font-serif text-3xl font-bold text-ink text-center">Linimasa Perjalanan</h2>
+            <div class="bg-white p-6 rounded-3xl border border-pastelPink-100 shadow-card space-y-4 text-sm text-mutedInk">
+                <p><strong class="text-ink">2026–2027:</strong> Prabu Jakarta SMAN 75, Duta Pelajar Anti Narkoba DKI, Student Ambassador FEXBI UI, Panitia FPSDGs V.</p>
+                <p><strong class="text-ink">2026:</strong> Delegasi Learn SDGs, Relawan IYVA Depok, Finalis Puteri Remaja Jakarta 2026, BA ISLT 2026.</p>
+                <p><strong class="text-ink">2023–2025:</strong> Ketua OSIS SMPN 136, Duta Pesona Indonesia Batch 6, BA MBO Batch 5, OPSI/OSI 2024.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-16 sm:py-24 bg-pastelPink-100/60 border-t border-pastelPink-100">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8">
+            <div class="bg-white rounded-3xl p-8 border border-pastelPink-200/70 shadow-soft space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-serif text-3xl font-bold text-ink">Mari Terhubung</h2>
+                        <p class="text-sm text-mutedInk">Gmail: <strong>rmuthiananda@gmail.com</strong> • IG: <strong>@29chaa__</strong></p>
+                    </div>
+                    <button type="button" onclick="copyEmailAddress()" class="px-4 py-2 rounded-full bg-softYellow-100 text-xs font-semibold text-ink border border-softYellow-200">Salin Email</button>
+                </div>
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="sender-name" required placeholder="Nama Lengkap" class="w-full px-4 py-3 rounded-2xl bg-warmBg border border-pastelPink-200 text-sm">
+                        <input type="text" id="sender-email" required placeholder="Email / Instagram" class="w-full px-4 py-3 rounded-2xl bg-warmBg border border-pastelPink-200 text-sm">
+                    </div>
+                    <textarea id="message" rows="3" required placeholder="Tulis pesan untuk Acha..." class="w-full px-4 py-3 rounded-2xl bg-warmBg border border-pastelPink-200 text-sm"></textarea>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-pastelPink-400 hover:bg-pastelPink-500 text-white font-semibold text-sm">Kirim Pesan via Gmail</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/40">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 relative space-y-4">
+            <button onclick="closeProjectModal()" aria-label="Tutup" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pastelPink-50 text-ink"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-ink">Judul</h3>
+            <img id="modal-image" onerror="this.src='https://placehold.co/800x420/FFE4EC/2A2426?text=Foto+Dokumentasi'" src="assets/IMG_4616_edit_243604547346987.jpg" alt="" class="w-full h-52 object-cover rounded-2xl">
+            <p id="modal-challenge" class="text-sm text-mutedInk"></p>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-white border border-pastelPink-200 shadow-soft rounded-2xl px-5 py-3.5">
+        <p id="toast-title" class="text-xs font-bold text-ink">Berhasil!</p>
+        <p id="toast-msg" class="text-[11px] text-mutedInk">Diproses.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // [SLOT FOTO 2] Data modal sudah memakai nama file dokumentasi di folder assets/
+            const projectsData = [
+                {
+                    title: "Duta Pesona Indonesia Batch 6",
+                    image: "assets/Salinan dari IMG-20260614-WA0081.jpg",
+                    challenge: "Mempromosikan pariwisata daerah, pembekalan di DPR RI, dan delegasi Explore & Learn Bromo."
+                },
+                {
+                    title: "OSIS, Youth Impact & Relawan IYVA",
+                    image: "assets/IMG_5042.HEIC.jpg",
+                    challenge: "Ketua OSIS SMP, Ketua Divisi SMAN 75, Founder Youth Impact Movement, dan FEXBI UI."
+                },
+                {
+                    title: "Olimpiade IPA, UKBI Madya & MC",
+                    image: "assets/IMG_4117.jpg",
+                    challenge: "Top 3 kelas, 5+ medali, UKBI skor 525 (Madya), sertifikasi coding Algorithmics & EF."
+                }
+            ];
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-ink', 'text-white');
+                        b.classList.add('bg-white', 'text-mutedInk');
+                    });
+                    btn.classList.add('active', 'bg-ink', 'text-white');
+                    const selected = btn.getAttribute('data-filter');
+                    projectCards.forEach(card => {
+                        card.style.display = (selected === 'all' || card.getAttribute('data-category') === selected) ? 'block' : 'none';
+                    });
+                });
+            });
+
+            const modal = document.getElementById('project-modal');
+            window.openProjectModal = (i) => {
+                const d = projectsData[i];
+                if (!d) return;
+                document.getElementById('modal-title').textContent = d.title;
+                document.getElementById('modal-image').src = d.image;
+                document.getElementById('modal-challenge').textContent = d.challenge;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+            window.closeProjectModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            const toast = document.getElementById('toast');
+            function showToast(title, msg) {
+                document.getElementById('toast-title').textContent = title;
+                document.getElementById('toast-msg').textContent = msg;
+                toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+                setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none'), 3500);
+            }
+
+            window.copyEmailAddress = () => {
+                navigator.clipboard?.writeText('rmuthiananda@gmail.com');
+                showToast('Email Disalin!', 'rmuthiananda@gmail.com siap ditempel.');
+            };
+
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const contact = document.getElementById('sender-email').value.trim();
+                const msg = document.getElementById('message').value.trim();
+                const url = `https://mail.google.com/mail/?view=cm&fs=1&to=rmuthiananda@gmail.com&su=${encodeURIComponent('[Portofolio Acha] Pesan dari ' + name)}&body=${encodeURIComponent(`Nama: ${name}\nKontak: ${contact}\n\n${msg}`)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+                showToast('Membuka Gmail...', 'Silakan klik Kirim pada tab Gmail.');
+                e.target.reset();
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
